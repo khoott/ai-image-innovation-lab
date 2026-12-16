@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:">
+<title>AI Image Innovation Lab · V0.1</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="pixels.js"></script>
+<script defer src="app.js"></script>
+<header>
+  <div><small>本地研究原型 / V0.1</small><h1>AI Image Innovation Lab</h1></div>
+  <button id="reset">新建空白任务</button>
+</header>
+<main>
+  <aside>
+    <h2>任务素材</h2>
+    <label for="file">导入 PNG / JPEG / WebP</label>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple>
+    <p id="asset">当前无素材</p>
+    <button id="original" disabled>下载原始文件</button>
+    <fieldset id="layers" disabled>
+      <legend>图层</legend>
+      <label><input id="showText" type="checkbox" checked> 文字</label>
+      <input id="caption" type="text" maxlength="100" aria-label="标题文字" placeholder="输入标题，按 Enter 提交">
+      <label>当前图片 <select id="imageLayer"></select></label>
+      <label><input id="showImage" type="checkbox" checked> 显示当前图片</label>
+      <label>水平位置（像素） <input id="layerX" type="number" step="1"></label>
+      <label>垂直位置（像素） <input id="layerY" type="number" step="1"></label>
+      <label><input id="showBg" type="checkbox"> 背景 <input id="bg" type="color" value="#192b43" aria-label="背景颜色"></label>
+    </fieldset>
+  </aside>
+  <section class="workspace" aria-label="工作画布">
+    <div class="toolbar"><button id="undo" disabled>撤销</button><button id="redo" disabled>恢复</button><button id="export" disabled>导出 PNG 并回读验证</button></div>
+    <div class="stage">
+      <p id="empty">选择图片，或在此页按 Ctrl+V 粘贴已复制的图片</p>
+      <div id="board" hidden><canvas id="image"></canvas><canvas id="overlay" aria-label="蒙版绘制区域"></canvas></div>
+    </div>
+    <p id="status" role="status">素材与编辑记录仅留在当前页面。刷新前请导出。</p>
+  </section>
+  <aside>
+    <fieldset id="tools" disabled>
+      <legend>局部编辑</legend>
+      <p>选宫格，再在画布上涂出授权蒙版。青色区域允许改动。</p>
+      <div id="grid" aria-label="四列三行宫格"></div>
+      <label>笔刷半径 <input id="radius" type="range" min="2" max="100" value="20"></label>
+      <label>填充颜色 <input id="paint" type="color" value="#ff835b"></label>
+      <button id="clear">清空蒙版</button>
+      <button id="fill">填色</button>
+      <button id="erase">擦除为透明</button>
+    </fieldset>
+    <h2>像素校验</h2>
+    <p id="audit" aria-live="polite">尚无局部编辑记录。</p>
+  </aside>
+</main>
+</html>
