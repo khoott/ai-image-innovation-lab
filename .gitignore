@@ -1,0 +1,29 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets/
+
+# User-provided and generated images (keep outside version control)
+private/
+local/
+uploads/
+references/
+outputs/
+exports/
+test-results/
+playwright-report/
+
+# Development dependencies and local artifacts
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
